@@ -1,0 +1,1 @@
+'use client'; import ProjectForm from '@/components/ProjectForm'; export default function NewProject(){ return (<main className='container py-6'><h1 className='text-2xl font-bold mb-4'>Nuevo proyecto</h1><ProjectForm/></main>); }

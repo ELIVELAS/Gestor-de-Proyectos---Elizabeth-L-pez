@@ -1,0 +1,1 @@
+export const prettyDate=(iso:string)=>new Date(iso).toLocaleString();

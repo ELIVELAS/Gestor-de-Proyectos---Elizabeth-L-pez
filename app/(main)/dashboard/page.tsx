@@ -1,0 +1,9 @@
+'use client'; import { Data } from '@/lib/api'; import { useAuth } from '@/context/AuthContext'; import { useEffect, useMemo, useState } from 'react'; import type { Project, Task } from '@/types'; import Link from 'next/link'; import ProgressBar from '@/components/ProgressBar';
+export default function Dashboard(){ const api=Data(); const {user,role}=useAuth(); const [projects,setProjects]=useState<Project[]>([]); const [tasks,setTasks]=useState<Task[]>([]);
+ useEffect(()=>{(async()=>{ setProjects(await api.projects.all()); if(user) setTasks(await api.tasks.forUser(user.id)); })()},[user]);
+ const avg=useMemo(()=> projects.length? Math.round(projects.reduce((a,p)=>a+(p.progress||0),0)/projects.length):0,[projects]);
+ return (<main className='container py-6 space-y-6'>
+  <div className='card p-6'><h2 className='text-xl font-semibold mb-2'>Progreso general</h2><ProgressBar value={avg}/><p className='text-sm text-slate-600 mt-2'>Promedio de {projects.length} proyecto(s).</p></div>
+  <div className='card p-6'><div className='flex items-center justify-between mb-4'><h2 className='text-xl font-semibold'>Proyectos</h2>{role==='gerente'&&<Link href='/projects/new' className='btn btn-primary'>Nuevo</Link>}</div>
+   <ul className='divide-y'>{projects.map(p=>(<li key={p.id} className='py-3 flex items-center justify-between'><div><Link href={`/projects/${p.id}`} className='font-semibold hover:underline'>{p.name}</Link><p className='text-sm text-slate-600 line-clamp-1'>{p.description}</p></div><div className='w-40'><ProgressBar value={p.progress||0}/></div></li>))}</ul></div>
+ </main>); }

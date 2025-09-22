@@ -1,0 +1,54 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Elizabeth Lopez",
+      "email": "eli@demo.com",
+      "password": "123456",
+      "role": "gerente"
+    },
+    {
+      "id": 2,
+      "name": "Juan Perez",
+      "email": "juan@demo.com",
+      "password": "123456",
+      "role": "usuario"
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "name": "Proyecto Demo",
+      "description": "Mi primer proyecto Next.js",
+      "ownerId": 1,
+      "members": [
+        1,
+        2
+      ],
+      "progress": 35,
+      "createdAt": "2025-09-20T10:00:00.000Z"
+    },
+    {
+      "name": "Hola",
+      "description": "Hola prueba 123456",
+      "ownerId": 1,
+      "members": [
+        1
+      ],
+      "progress": 0,
+      "createdAt": "2025-09-22T02:04:02.945Z",
+      "id": 2
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "projectId": 1,
+      "title": "Configurar Tailwind",
+      "description": "Estilos iniciales",
+      "assigneeId": 2,
+      "status": "en_progreso",
+      "createdAt": "2025-09-20T12:00:00.000Z"
+    }
+  ]
+}

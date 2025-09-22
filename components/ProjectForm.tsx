@@ -1,0 +1,7 @@
+'use client'; import { useAuth } from '@/context/AuthContext'; import { Data } from '@/lib/api'; import type { Project } from '@/types'; import { useRouter } from 'next/navigation'; import { useState } from 'react';
+export default function ProjectForm({project}:{project?:Project}){ const {user,role}=useAuth(); const api=Data(); const router=useRouter();
+ const [name,setName]=useState(project?.name??''); const [description,setDescription]=useState(project?.description??''); const [loading,setLoading]=useState(false); const disabled=role!=='gerente';
+ async function submit(e:React.FormEvent){ e.preventDefault(); if(disabled||!user) return; setLoading(true); try{ if(project){await api.projects.update(project.id,{name,description});} else { await api.projects.create({name,description,ownerId:user.id,members:[user.id]}); } router.push('/dashboard'); } catch(e:any){ alert(e.message??'Error'); } finally{ setLoading(false); } }
+ return (<form onSubmit={submit} className='card p-6 space-y-4'><div><label className='label'>Nombre del proyecto</label><input className='input' value={name} onChange={e=>setName(e.target.value)} required/></div>
+ <div><label className='label'>Descripción</label><textarea className='input min-h-[120px]' value={description} onChange={e=>setDescription(e.target.value)}/></div>
+ {disabled&&<p className='text-sm text-amber-700'>Solo el rol <b>gerente</b> puede crear/editar proyectos.</p>}<button disabled={disabled||loading} className='btn btn-primary'>{project?'Guardar cambios':'Crear proyecto'}</button></form>); }

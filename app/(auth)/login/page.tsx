@@ -1,0 +1,7 @@
+'use client'; import { useAuth } from '@/context/AuthContext'; import Link from 'next/link'; import { useState } from 'react';
+export default function Login(){ const {login}=useAuth(); const [email,setEmail]=useState('eli@demo.com'); const [password,setPassword]=useState('123456'); const [err,setErr]=useState<string|null>(null); const [loading,setLoading]=useState(false);
+ async function submit(e:React.FormEvent){ e.preventDefault(); setErr(null); setLoading(true); try{ await login(email,password); }catch(e:any){ setErr(e.message||'Error'); } finally{ setLoading(false);} }
+ return (<div className='min-h-screen grid place-items-center p-6'><div className='card p-8 w-full max-w-md'><h1 className='text-2xl font-bold mb-1'>Bienvenida ✨</h1><p className='text-slate-600 mb-6'>Gestor de Proyectos</p>
+ <form onSubmit={submit} className='space-y-4'><div><label className='label'>Correo</label><input className='input' type='email' value={email} onChange={e=>setEmail(e.target.value)} required/></div>
+ <div><label className='label'>Contraseña</label><input className='input' type='password' value={password} onChange={e=>setPassword(e.target.value)} required/></div>{err&&<p className='text-sm text-red-600'>{err}</p>}<button className='btn btn-primary w-full' disabled={loading}>{loading?'Ingresando…':'Iniciar sesión'}</button></form>
+ <p className='text-sm text-slate-600 mt-4'>¿Aún no tienes cuenta? <Link className='underline' href='/register'>Regístrate</Link></p></div></div>); }
